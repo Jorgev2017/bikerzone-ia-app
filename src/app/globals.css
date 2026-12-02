@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), system-ui, sans-serif;
+  --color-carbon: #0b0b0d;
+  --color-graphite: #17181c;
+  --color-race: #e10600;
+  --color-race-dark: #b80500;
+  --color-volt: #ffd500;
+  --color-track: #ececee;
+  --color-ink: #0b0b0d;
+  --color-muted: #5e6168;
+  --color-line: #d4d5d9;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ececee;
+  color: #0b0b0d;
+}
+
+:focus-visible {
+  outline: 2px solid #e10600;
+  outline-offset: 2px;
+}
+
+/* Cortes diagonales */
+.cut-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.hero-slant {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), 0 100%);
+}
+
+/* Rayas de carrera */
+.hero-stripes {
+  background: linear-gradient(
+    115deg,
+    transparent 0 58%,
+    #e10600 58% 68%,
+    transparent 68% 71%,
+    #ffd500 71% 73%,
+    transparent 73%
+  );
+  opacity: 0.35;
+}
+
+@media (min-width: 768px) {
+  .hero-stripes {
+    opacity: 1;
+  }
+}
+
+/* Banda de meta */
+.checkered {
+  height: 16px;
+  background: repeating-conic-gradient(#ffffff 0 25%, #0b0b0d 0 50%) 0 0 / 16px 16px;
+}
+
+/* Botones en paralelogramo */
+.btn-race,
+.btn-light {
+  display: inline-block;
+  padding: 0.8rem 2.2rem;
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-race {
+  background: #e10600;
+  color: #ffffff;
+}
+
+.btn-race:hover {
+  background: #ff2a1f;
+}
+
+.btn-light {
+  background: #ffffff;
+  color: #0b0b0d;
+}
+
+.btn-light:hover {
+  background: #ffd500;
 }
