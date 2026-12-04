@@ -8,9 +8,16 @@ export default function ProductImage({ src, alt, className = '' }: Props) {
   if (!src) {
     return (
       <div
-        className={`flex items-center justify-center bg-[#d8d9dd] text-sm text-muted ${className}`}
+        role="img"
+        aria-label={alt}
+        className={`flex items-center justify-center bg-gradient-to-br from-[#e9eef7] to-[#d3dcee] ${className}`}
       >
-        Sin imagen
+        <span
+          aria-hidden="true"
+          className="select-none font-display text-5xl font-extrabold text-navy/30"
+        >
+          BZ
+        </span>
       </div>
     );
   }

@@ -11,7 +11,7 @@ export default function ContactoPage() {
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-5">
       <div className="md:col-span-2">
-        <h1 className="border-l-8 border-race pl-4 font-display text-5xl font-extrabold uppercase italic">
+        <h1 className="border-l-8 border-brand pl-4 font-display text-5xl font-extrabold uppercase">
           Contacto
         </h1>
         <p className="mt-5 text-muted">

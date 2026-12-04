@@ -20,7 +20,7 @@ export default async function ProductosPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="mb-8 border-l-8 border-race pl-4 font-display text-5xl font-extrabold uppercase italic">
+      <h1 className="mb-8 border-l-8 border-brand pl-4 font-display text-5xl font-extrabold uppercase">
         Productos
       </h1>
       <CatalogoFiltros

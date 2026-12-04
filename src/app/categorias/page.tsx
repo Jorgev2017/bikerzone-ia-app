@@ -14,7 +14,7 @@ export default async function CategoriasPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="mb-8 border-l-8 border-race pl-4 font-display text-5xl font-extrabold uppercase italic">
+      <h1 className="mb-8 border-l-8 border-brand pl-4 font-display text-5xl font-extrabold uppercase">
         Categorías
       </h1>
 
@@ -23,9 +23,9 @@ export default async function CategoriasPage() {
           <li key={c.id}>
             <Link
               href={`/productos?categoria=${c.slug}`}
-              className="cut-br group flex h-full min-h-40 flex-col gap-2 border-l-8 border-race bg-white p-6 text-ink transition-colors hover:bg-carbon hover:text-white"
+              className="overflow-hidden rounded-md group flex h-full min-h-40 flex-col gap-2 border-l-8 border-brand bg-white p-6 text-ink transition-colors hover:bg-navy hover:text-white"
             >
-              <span className="font-display text-3xl font-extrabold uppercase italic leading-none">
+              <span className="font-display text-3xl font-extrabold uppercase leading-none">
                 {c.nombre}
               </span>
               {c.descripcion && (
@@ -33,7 +33,7 @@ export default async function CategoriasPage() {
                   {c.descripcion}
                 </span>
               )}
-              <span className="mt-auto pt-3 font-display text-lg font-bold uppercase italic text-race">
+              <span className="mt-auto pt-3 font-display text-lg font-bold uppercase text-brand">
                 Ver productos
               </span>
             </Link>
@@ -43,7 +43,7 @@ export default async function CategoriasPage() {
 
       {marcas.length > 0 && (
         <section className="mt-16">
-          <h2 className="mb-6 border-l-8 border-race pl-4 font-display text-3xl font-extrabold uppercase italic">
+          <h2 className="mb-6 border-l-8 border-brand pl-4 font-display text-3xl font-extrabold uppercase">
             Marcas
           </h2>
           <ul className="flex flex-wrap gap-3">
@@ -54,12 +54,12 @@ export default async function CategoriasPage() {
                     href={m.sitio_web}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block bg-carbon px-5 py-3 font-display text-lg font-bold uppercase italic text-white transition-colors hover:bg-race"
+                    className="inline-block bg-navy px-5 py-3 font-display text-lg font-bold uppercase text-white transition-colors hover:bg-brand"
                   >
                     {m.nombre}
                   </a>
                 ) : (
-                  <span className="inline-block bg-carbon px-5 py-3 font-display text-lg font-bold uppercase italic text-white">
+                  <span className="inline-block bg-navy px-5 py-3 font-display text-lg font-bold uppercase text-white">
                     {m.nombre}
                   </span>
                 )}

@@ -69,15 +69,15 @@ export default function CatalogoFiltros({
   };
 
   const chip = (activo: boolean) =>
-    `border-2 px-4 py-1.5 font-display text-base font-bold uppercase italic transition-colors ${
+    `border-2 px-4 py-1.5 font-display text-base font-bold uppercase transition-colors ${
       activo
-        ? 'border-race bg-race text-white'
-        : 'border-carbon bg-white hover:border-race hover:text-race'
+        ? 'border-brand bg-brand text-white'
+        : 'border-navy bg-white hover:border-brand hover:text-brand'
     }`;
 
   return (
     <>
-      <div className="mb-8 flex flex-col gap-5 border-l-8 border-race bg-white p-5">
+      <div className="mb-8 flex flex-col gap-5 border-l-8 border-brand bg-white p-5">
         <div className="flex flex-col gap-4 md:flex-row">
           <div className="flex-1">
             <label htmlFor="busqueda" className="mb-1 block text-sm font-medium">
@@ -89,7 +89,7 @@ export default function CatalogoFiltros({
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Nombre, descripción o marca"
-              className="w-full border-2 border-carbon bg-white px-4 py-3 placeholder:text-muted"
+              className="w-full border-2 border-navy bg-white px-4 py-3 placeholder:text-muted"
             />
           </div>
           <div className="md:w-56">
@@ -100,7 +100,7 @@ export default function CatalogoFiltros({
               id="orden"
               value={orden}
               onChange={(e) => setOrden(e.target.value as Orden)}
-              className="w-full border-2 border-carbon bg-white px-4 py-3"
+              className="w-full border-2 border-navy bg-white px-4 py-3"
             >
               <option value="nombre">Nombre (A-Z)</option>
               <option value="precio-asc">Precio: menor a mayor</option>
@@ -136,7 +136,7 @@ export default function CatalogoFiltros({
             type="checkbox"
             checked={soloOfertas}
             onChange={(e) => setSoloOfertas(e.target.checked)}
-            className="h-4 w-4 accent-race"
+            className="h-4 w-4 accent-brand"
           />
           Mostrar solo ofertas
         </label>
@@ -148,14 +148,14 @@ export default function CatalogoFiltros({
 
       {visibles.length === 0 ? (
         <div className="border-2 border-dashed border-line bg-white p-10 text-center">
-          <p className="font-display text-2xl font-bold uppercase italic">
+          <p className="font-display text-2xl font-bold uppercase">
             Sin resultados
           </p>
           <p className="mt-1 text-muted">
             Prueba con otra búsqueda o quita algún filtro.
           </p>
           {hayFiltros && (
-            <button type="button" onClick={limpiar} className="btn-race mt-5">
+            <button type="button" onClick={limpiar} className="btn-brand mt-5">
               Limpiar filtros
             </button>
           )}

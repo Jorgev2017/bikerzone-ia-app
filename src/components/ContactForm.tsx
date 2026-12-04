@@ -53,8 +53,8 @@ export default function ContactForm() {
 
   if (estado === 'ok') {
     return (
-      <div className="border-l-8 border-race bg-white p-8" role="status">
-        <p className="font-display text-3xl font-extrabold uppercase italic">
+      <div className="border-l-8 border-brand bg-white p-8" role="status">
+        <p className="font-display text-3xl font-extrabold uppercase">
           Mensaje enviado
         </p>
         <p className="mt-2 text-muted">
@@ -63,7 +63,7 @@ export default function ContactForm() {
         <button
           type="button"
           onClick={() => setEstado('idle')}
-          className="btn-race mt-6 cursor-pointer"
+          className="btn-brand mt-6 cursor-pointer"
         >
           Enviar otro mensaje
         </button>
@@ -73,14 +73,14 @@ export default function ContactForm() {
 
   const input = (campo: Campo) =>
     `w-full border-2 bg-white px-4 py-3 placeholder:text-muted ${
-      errores[campo] ? 'border-race' : 'border-carbon'
+      errores[campo] ? 'border-brand' : 'border-navy'
     }`;
 
   return (
     <form
       onSubmit={enviar}
       noValidate
-      className="flex flex-col gap-5 border-l-8 border-race bg-white p-6 md:p-8"
+      className="flex flex-col gap-5 border-l-8 border-brand bg-white p-6 md:p-8"
     >
       <div>
         <label htmlFor="nombre" className="mb-1 block text-sm font-medium">
@@ -99,7 +99,7 @@ export default function ContactForm() {
           className={input('nombre')}
         />
         {errores.nombre && (
-          <p id="error-nombre" className="mt-1 text-sm font-medium text-race-dark">
+          <p id="error-nombre" className="mt-1 text-sm font-medium text-brand-dark">
             {errores.nombre}
           </p>
         )}
@@ -122,7 +122,7 @@ export default function ContactForm() {
           className={input('email')}
         />
         {errores.email && (
-          <p id="error-email" className="mt-1 text-sm font-medium text-race-dark">
+          <p id="error-email" className="mt-1 text-sm font-medium text-brand-dark">
             {errores.email}
           </p>
         )}
@@ -145,7 +145,7 @@ export default function ContactForm() {
         />
         <div className="mt-1 flex justify-between gap-4 text-sm">
           {errores.mensaje ? (
-            <p id="error-mensaje" className="font-medium text-race-dark">
+            <p id="error-mensaje" className="font-medium text-brand-dark">
               {errores.mensaje}
             </p>
           ) : (
@@ -156,7 +156,7 @@ export default function ContactForm() {
       </div>
 
       {errorGeneral && (
-        <p role="alert" className="border-l-4 border-race bg-race/10 p-3 text-sm font-medium">
+        <p role="alert" className="border-l-4 border-brand bg-brand/10 p-3 text-sm font-medium">
           {errorGeneral}
         </p>
       )}
@@ -165,7 +165,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={estado === 'enviando'}
-          className="btn-race cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-brand cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
         >
           {estado === 'enviando' ? 'Enviando...' : 'Enviar mensaje'}
         </button>

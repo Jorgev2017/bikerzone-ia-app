@@ -31,22 +31,22 @@ export default async function ProductoPage({ params }: Props) {
 
   const disponibilidad =
     producto.stock === 0
-      ? { texto: 'Agotado', clase: 'bg-race text-white' }
+      ? { texto: 'Agotado', clase: 'bg-brand text-white' }
       : producto.stock <= 5
-        ? { texto: `Últimas ${producto.stock} unidades`, clase: 'bg-volt text-carbon' }
-        : { texto: 'Disponible', clase: 'bg-carbon text-white' };
+        ? { texto: `Últimas ${producto.stock} unidades`, clase: 'bg-gold text-navy' }
+        : { texto: 'Disponible', clase: 'bg-navy text-white' };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Link
         href="/productos"
-        className="font-display text-lg font-bold uppercase italic text-race hover:text-race-dark"
+        className="font-display text-lg font-bold uppercase text-brand hover:text-brand-dark"
       >
         Volver al catálogo
       </Link>
 
       <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <div className="cut-br border-t-4 border-race bg-white">
+        <div className="overflow-hidden rounded-md border-t-4 border-brand bg-white">
           <div className="aspect-square bg-[#d8d9dd]">
             <ProductImage
               src={producto.imagen_url}
@@ -61,7 +61,7 @@ export default async function ProductoPage({ params }: Props) {
             {producto.categorias && (
               <Link
                 href={`/productos?categoria=${producto.categorias.slug}`}
-                className="hover:text-race hover:underline"
+                className="hover:text-brand hover:underline"
               >
                 {producto.categorias.nombre}
               </Link>
@@ -69,7 +69,7 @@ export default async function ProductoPage({ params }: Props) {
             {producto.marcas && <span>Marca: {producto.marcas.nombre}</span>}
           </div>
 
-          <h1 className="mt-2 font-display text-5xl font-extrabold uppercase italic leading-none">
+          <h1 className="mt-2 font-display text-5xl font-extrabold uppercase leading-none">
             {producto.nombre}
           </h1>
 
@@ -78,7 +78,7 @@ export default async function ProductoPage({ params }: Props) {
           </div>
 
           <span
-            className={`mt-4 inline-block px-3 py-1 font-display text-base font-bold uppercase italic ${disponibilidad.clase}`}
+            className={`mt-4 inline-block px-3 py-1 font-display text-base font-bold uppercase ${disponibilidad.clase}`}
           >
             {disponibilidad.texto}
           </span>
@@ -94,7 +94,7 @@ export default async function ProductoPage({ params }: Props) {
 
           <p className="mt-6 text-sm text-muted">SKU: {producto.sku}</p>
 
-          <Link href="/contacto" className="btn-race mt-8">
+          <Link href="/contacto" className="btn-brand mt-8">
             Consultar por este producto
           </Link>
         </div>
@@ -102,7 +102,7 @@ export default async function ProductoPage({ params }: Props) {
 
       {relacionados.length > 0 && (
         <section className="mt-16">
-          <h2 className="mb-6 border-l-8 border-race pl-4 font-display text-3xl font-extrabold uppercase italic">
+          <h2 className="mb-6 border-l-8 border-brand pl-4 font-display text-3xl font-extrabold uppercase">
             Productos relacionados
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

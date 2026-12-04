@@ -1,35 +1,41 @@
 import Link from 'next/link';
 import type { Producto } from '@/types';
+import { descuento } from '@/lib/oferta';
 import ProductImage from './ProductImage';
 import Price from './Price';
 
 export default function ProductCard({ producto }: { producto: Producto }) {
-  const enOferta =
-    producto.precio_oferta !== null && producto.precio_oferta < producto.precio;
+  const pct = descuento(producto);
+  const origen = [producto.marcas?.nombre, producto.categorias?.nombre]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <Link
       href={`/productos/${producto.slug}`}
-      className="cut-br flex flex-col border-t-4 border-race bg-white transition-colors hover:border-carbon"
+      className="flex flex-col overflow-hidden rounded-md border border-line bg-white transition hover:border-navy hover:shadow-lg"
     >
-      <div className="relative aspect-[4/3] bg-[#d8d9dd]">
+      <div className="relative aspect-[4/3]">
         <ProductImage
           src={producto.imagen_url}
           alt={producto.nombre}
           className="h-full w-full"
         />
-        {enOferta && (
-          <span className="absolute left-0 top-3 bg-volt px-3 py-1 font-display text-base font-extrabold uppercase italic text-carbon">
-            Oferta
+        {pct > 0 && (
+          <span className="absolute left-3 top-3 rounded-sm bg-brand px-2.5 py-1 font-display text-lg font-bold text-white">
+            -{pct}%
+          </span>
+        )}
+        {producto.stock === 0 && (
+          <span className="absolute right-3 top-3 rounded-sm bg-navy px-2.5 py-1 font-display text-sm font-semibold uppercase text-white">
+            Agotado
           </span>
         )}
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-4">
-        {producto.categorias && (
-          <span className="text-sm text-muted">{producto.categorias.nombre}</span>
-        )}
-        <h3 className="font-display text-xl font-bold uppercase italic leading-tight">
+        {origen && <span className="text-sm text-muted">{origen}</span>}
+        <h3 className="font-display text-xl font-bold uppercase leading-tight text-ink">
           {producto.nombre}
         </h3>
         {producto.descripcion_corta && (
