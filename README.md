@@ -4,7 +4,7 @@ Tienda en línea de accesorios para motociclistas, construida con **Next.js 16 (
 
 Proyecto de la actividad evaluada "Implementación de Aplicación Next.js mediante Vibe Coding" del bootcamp Full Stack Junior 36 de KODIGO Academy.
 
-- **Aplicación en producción:** https://bikerzone-ia-app-jorgev2017.vercel.app/
+- **Aplicación en producción:** https://bikerzone-ia-app.vercel.app/
 - **Repositorio:** https://github.com/Jorgev2017/bikerzone-ia-app
 - **Bitácora del proceso con IA:** [VIBE_CODING.md](./VIBE_CODING.md)
 - **Autor:** Jorge Adalberto Valladares Guevara
